@@ -23,7 +23,9 @@ RUN chmod +x /usr/bin/celery-cmd
 # RUN cd /usr/src/geonode-contribs/geonode-logstash; pip install --upgrade  -e . \
 #     cd /usr/src/geonode-contribs/ldap; pip install --upgrade  -e .
 
-RUN yes w | pip install -e .
+RUN yes w | pip install -e . \
+    && pip install logto \
+    && pip show logto
 
 # Cleanup apt update lists
 RUN apt-get autoremove --purge &&\

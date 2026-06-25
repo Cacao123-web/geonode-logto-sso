@@ -30,6 +30,7 @@ from django.contrib import admin
 from django.conf.urls.i18n import i18n_patterns
 from django.views.i18n import JavaScriptCatalog
 from django.contrib.sitemaps.views import sitemap
+from geonode.sso_logto import logto_login, logto_callback
 
 import geonode.proxy.urls
 from geonode.upload.api.views import ImporterViewSet, ResourceImporter
@@ -140,6 +141,8 @@ urlpatterns += [
         ImporterViewSet.as_view({"post": "create"}),
         name="importer_upload",
     ),
+    path("sso/logto/login", logto_login, name="logto_login"),
+    path("sso/logto/callback", logto_callback, name="logto_callback"),
     path("i18n/setlang/", set_session_language, name="set_language"),
 ]
 

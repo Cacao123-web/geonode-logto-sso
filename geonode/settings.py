@@ -2292,3 +2292,29 @@ FILE_UPLOAD_PERMISSIONS = 0o777
 
 # Enable or not the XLSX / XLS upload
 XLSX_UPLOAD_ENABLED = ast.literal_eval(os.getenv("XLSX_UPLOAD_ENABLED", "False"))
+
+# ===== Logto SSO Config =====
+import os
+
+SOCIALACCOUNT_PROVIDERS = {
+    "geonode_openid_connect": {
+        "NAME": "Logto",
+        "SCOPE": ["openid", "profile", "email"],
+        "AUTH_PARAMS": {
+            "prompt": "consent",
+        },
+        "COMMON_FIELDS": {
+            "email": "email",
+            "last_name": "family_name",
+            "first_name": "given_name",
+        },
+        "GROUP_ROLE_MAPPER_CLASS": "geonode.people.profileextractors.OpenIDGroupRoleMapper",
+        "ACCOUNT_CLASS": "allauth.socialaccount.providers.openid_connect.provider.OpenIDConnectAccount",
+        "ACCESS_TOKEN_URL": "https://logto.hcmgis.vn/oidc/token",
+        "AUTHORIZE_URL": "https://logto.hcmgis.vn/oidc/auth",
+        "ID_TOKEN_ISSUER": "https://logto.hcmgis.vn/oidc",
+        "OAUTH_PKCE_ENABLED": True,
+    }
+}
+
+SOCIALACCOUNT_STORE_TOKENS = True
